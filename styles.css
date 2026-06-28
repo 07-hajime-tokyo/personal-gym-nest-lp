@@ -198,6 +198,10 @@ h1 {
   letter-spacing: 0;
 }
 
+h1 span {
+  display: block;
+}
+
 h2 {
   margin-bottom: 0;
   color: var(--navy-dark);
@@ -279,39 +283,6 @@ h3 {
   line-height: 1.2;
 }
 
-.quick-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  width: min(1120px, calc(100% - 40px));
-  margin: -36px auto 0;
-  position: relative;
-  z-index: 3;
-  overflow: hidden;
-  border-radius: 8px;
-  box-shadow: var(--shadow);
-}
-
-.quick-strip div {
-  padding: 20px 22px;
-  background: var(--white);
-}
-
-.quick-strip strong,
-.quick-strip span {
-  display: block;
-}
-
-.quick-strip strong {
-  color: var(--navy-dark);
-  font-size: 18px;
-}
-
-.quick-strip span {
-  color: var(--muted);
-  font-size: 14px;
-}
-
 .section {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
@@ -344,7 +315,7 @@ h3 {
 }
 
 .concern-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .concern-grid article,
@@ -358,12 +329,31 @@ h3 {
 }
 
 .concern-grid article {
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(18, 35, 49, 0.07);
+}
+
+.concern-card img,
+.reason-card img,
+.course-card img,
+.price-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--beige);
+}
+
+.concern-card div,
+.reason-card div,
+.course-card div,
+.price-card div {
   padding: 22px;
 }
 
 .concern-grid span {
   display: inline-flex;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   color: var(--green-dark);
   font-size: 13px;
   font-weight: 900;
@@ -385,12 +375,14 @@ h3 {
 }
 
 .reason-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .reason-grid article {
-  min-height: 230px;
-  padding: 22px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 12px 32px rgba(18, 35, 49, 0.07);
 }
 
 .reason-kicker {
@@ -442,12 +434,52 @@ h3 {
 
 .course-list {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .course-list article {
-  padding: 22px;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 14px 36px rgba(18, 35, 49, 0.08);
+}
+
+.course-card span {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  color: var(--green-dark);
+  background: #edf4ee;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.course-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.course-card li {
+  padding-left: 18px;
+  position: relative;
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.course-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
 }
 
 .pricing {
@@ -455,18 +487,53 @@ h3 {
 }
 
 .price-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .price-card {
-  min-height: 220px;
-  padding: 24px;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
 }
 
 .price-card.featured {
   border-color: rgba(67, 90, 77, 0.4);
   background: #f7fbf7;
   box-shadow: var(--shadow);
+}
+
+.admission-banner {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.42fr) 1fr;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 18px;
+  padding: clamp(20px, 3vw, 30px);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--navy-dark), var(--green-dark));
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.admission-banner span {
+  display: inline-flex;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 900;
+  text-decoration: line-through;
+}
+
+.admission-banner strong {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.05;
+}
+
+.admission-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 700;
 }
 
 .price-label {
@@ -477,7 +544,30 @@ h3 {
 
 .price-card h3 {
   margin-bottom: 12px;
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(23px, 2.6vw, 31px);
+}
+
+.trial-card {
+  grid-column: 1 / -1;
+  background: var(--navy-dark);
+}
+
+.trial-card div {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.25fr) 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.trial-card .price-label,
+.trial-card h3,
+.trial-card p {
+  color: var(--white) !important;
+}
+
+.trial-card h3 {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 64px);
 }
 
 .price-note {
@@ -787,12 +877,6 @@ textarea:focus {
     text-align: right;
   }
 
-  .quick-strip {
-    grid-template-columns: 1fr;
-    width: calc(100% - 32px);
-    margin-top: -22px;
-  }
-
   .section,
   .reasons,
   .courses,
@@ -811,6 +895,15 @@ textarea:focus {
   .course-list,
   .price-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admission-banner,
+  .trial-card div {
+    grid-template-columns: 1fr;
+  }
+
+  .trial-card h3 {
+    margin-bottom: 4px;
   }
 
   .flow-card {
@@ -890,11 +983,10 @@ textarea:focus {
     font-size: 15px;
   }
 
-  .quick-strip div,
-  .concern-grid article,
-  .reason-grid article,
-  .course-list article,
-  .price-card,
+  .concern-card div,
+  .reason-card div,
+  .course-card div,
+  .price-card div,
   .voice-grid article,
   .flow-card div,
   .reservation-form {
